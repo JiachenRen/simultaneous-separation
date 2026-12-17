@@ -1,0 +1,290 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype,booktabs,xcolor}
+\setlength{\textwidth}{6.4in}
+\setlength{\textheight}{8.9in}
+\setlength{\oddsidemargin}{.05in}
+\setlength{\headheight}{25pt}
+\setlength{\headsep}{15pt}
+\setlength{\topmargin}{-36pt}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{21,56,83}
+\definecolor{teal}{RGB}{0,102,97}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal,
+ pdfauthor={Jiachen Ren},pdftitle={Optimal simultaneous separation with restricted binary questions}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Simultaneous separation}
+\fancyhead[R]{\sffamily\small\color{ink}Jiachen Ren}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height\headrulewidth\hfill}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Rk}{\operatorname{rk}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\heading}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.6pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\sffamily\small\bfseries PREPRINT\hfill 15 DECEMBER 2026}\par
+\vspace{10pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Optimal simultaneous separation\\with restricted binary questions\par}
+\vspace{12pt}
+\noindent{\large\bfseries Jiachen Ren}\quad Southwest Petroleum University, China\\
+{\small\href{https://orcid.org/0009-0003-6606-5413}{ORCID 0009-0003-6606-5413}}
+\par\vspace{9pt}
+\noindent{\color{teal}\rule{\linewidth}{.65pt}}
+\smallskip
+
+\noindent\textbf{Abstract.}
+A finite set is partitioned into blocks of size at most $N$. Suppose a fraction
+$2^{-h}$ of all binary questions is available. We prove that a single list of
+\[
+ \ceil{\log_2 N}+h+O\bigl(\sqrt{h\log_2(h+2)}+1\bigr)
+\]
+available questions preserves every within-block distinction made by the full
+family. The bound is uniform in the number of blocks. This removes the extra
+logarithmic factor in a bound of L\'angi, Nasz\'odi, Pach, Tardos and T\'oth.
+The coefficient of $h$ is best possible. The main step controls the total number
+of repeated answer strings by tracking the product of the sizes of several
+families of possible questions.
+
+\heading{One list for many blocks}
+Suppose a record describes a history and a later report identifies its block of
+possible histories. Which features of the record should we retain before seeing
+the report? Each relevant pair might have its own distinguishing feature.
+Choosing these features separately could cost more with every additional report.
+We ask how far one fixed list can go when many features are available.
+
+Let $X$ be a nonempty finite set with a partition $\B$ into blocks of size at
+most $N$. A question is a map $X\to\{0,1\}$. Let $\varnothing\ne\F\subseteq
+\{0,1\}^X$ and set
+\[
+ b=\ceil{\log N},\qquad h=|X|-\log|\F|.
+\]
+All logarithms have base two. We count distinct maps, so complementary maps
+count separately if both are present. A list \emph{preserves separation} if
+each pair in the same block distinguished by a member of $\F$ is distinguished
+by a question on the list. No answer is known when choosing the list.
+
+For one block with all pairs distinguishable, a shortest list is a minimum
+test cover~\cite{CGJSY}. Katona~\cite{K} studied the case where all questions
+selecting at most a given number of points are available. Here the density
+alone constrains the family, and the same questions must serve every block.
+
+L\'angi et al.~\cite[Theorem 3]{L} proved an upper bound of $b+O(h\log h)$.
+In Section~2 of their preprint they give an example with loss of order $h$
+and ask whether the factor $\log h$ is necessary. We remove that factor
+and match the leading term with an exact example on disjoint pairs.
+
+\newpage
+\heading{The bound and the refinement lemma}
+\begin{theorem}\label{main}
+Put $J=\ceil{\log(1+(h+2)h)}$. For any positive integer $a$, some subfamily
+of $\F$ preserves separation and has size at most
+\begin{equation}\label{size}
+ b+4+J+a+h+\frac{(J+1)h}{a}.
+\end{equation}
+In particular the excess over $b$ is at most
+$h+O(\sqrt{h\log(h+2)}+1)$, with an absolute implied constant.
+\end{theorem}
+
+For the asymptotic form take $a=\max\{1,\ceil{\sqrt{(J+1)h}}\}$. The
+$J=O(\log(h+2))$ term fits in the stated remainder. The example in
+Section~\ref{sharp} shows that no coefficient less than one on $h$ can
+hold with a uniform $o(h)$ remainder.
+
+A list of $s$ questions assigns each point its $s$-bit \emph{signature}.
+Refine each block by equality of signatures. Measure the amount still
+unresolved by the rank of the resulting partition $\mathcal P$,
+\[
+ \Rk(\mathcal P)=\sum_{B\in\mathcal P}(|B|-1).
+\]
+In each original block count one repeat whenever the current signature
+has occurred earlier in that block, in any fixed order. Their total equals
+$\Rk(\mathcal P)$. Every further question that splits a part reduces this
+rank by at least one. Thus a bound on rank pays for all remaining splits,
+even with arbitrarily many original blocks.
+
+\begin{lemma}\label{lemma}
+Suppose all blocks have size at most $2^m$, with $m$ a nonnegative integer.
+Set $L=m+1$. For every integer $s>L$ there are $s$ questions from $\F$,
+allowing repetitions, whose refinement has rank at most $sh/(s-L)$.
+\end{lemma}
+\begin{proof}
+Start with $s$ lists of candidates, each equal to $\F$. Process the points
+in a fixed order. At a point $x$, let $p_j(e)$ be the fraction of candidates
+in list $j$ answering $e\in\{0,1\}$ at $x$. For a prospective signature $v$
+set
+\[
+ G(v)=\prod_{j=1}^{s}2p_j(v_j),\qquad
+ \delta_j=|p_j(1)-p_j(0)|.
+\]
+After selecting $v$, retain in list $j$ just the candidates with answer $v_j$.
+Call $v$ fresh if it has not occurred in the current block. Choose a fresh $v$
+with $G(v)\ge1$ whenever possible. Otherwise take the coordinatewise majority
+signature, breaking ties arbitrarily. It maximizes $G$, has $G\ge1$ and in
+this case must repeat. Every retained list is nonempty.
+
+\medskip
+\noindent\emph{Why a repeat costs more.}
+We claim that $\sum_j\delta_j\le s-L$ guarantees a fresh $v$ with $G(v)\ge1$.
+To prove this, choose a random subset $I$ of at most $s-L$ coordinates with
+$\Pr(j\in I)=\delta_j$.
+Such a distribution exists since the vertices of
+\[
+ \left\{z\in[0,1]^s:\ \sum_j z_j\le s-L\right\}
+\]
+are integral. Two fractional coordinates permit opposite perturbations.
+A sole fractional coordinate leaves slack in the integer bound, so it
+too can be perturbed in either direction. Expressing $(\delta_j)_j$ as
+a convex combination of vertices gives the distribution.
+
+\newpage
+\noindent Prescribe majority answers on $I$. Pair the completions by flipping all
+coordinates outside $I$. At least $L$ coordinates remain free, giving at
+least $2^{L-1}=2^m$ pairs. Fewer than $2^m$ signatures have been used in
+the current block. Each rules out at most one pair. Choose a surviving
+pair by any rule and toss a fair coin to select one of its two members $V$.
+
+Conditional on $I$, each free coordinate is fair. Coordinate $j$ therefore
+takes its majority answer with probability $\delta_j+(1-\delta_j)/2$,
+exactly the larger of its two prescribed probabilities. The marginals of $V$
+are $p_j$ regardless of their dependence. With $H_2$ denoting binary entropy,
+\[
+ \mathbb E\log G(V)=\sum_{j=1}^{s}\bigl(1-H_2(p_j(1))\bigr)\ge0 .
+\]
+If a coordinate has a deterministic answer, $\delta_j=1$ forces it
+into $I$. Thus $G(V)>0$ almost surely. Some fresh realization has $G\ge1$,
+as claimed.
+
+On every repeat we consequently have
+\[
+ \log G=\sum_j\log(1+\delta_j)\ge\sum_j\delta_j>s-L ,
+\]
+where the weak inequality follows by concavity on $[0,1]$. On all other
+steps $\log G\ge0$. At the end each list contains one map since all its
+answers on $X$ have been fixed. The product of the gains telescopes to
+$2^{s|X|}/|\F|^s$. Its logarithm is $sh$, so there are at most $sh/(s-L)$
+repeats.
+\end{proof}
+
+\heading{Two refinements suffice}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We first use the coset argument of L\'angi et al.~\cite[proof of Theorem 3]{L}.
+Give each point $x$ a label $u_x\in\mathbb F_2^b$, distinct within each
+block. Let $E(t)$ be the question with values $\langle t,u_x\rangle$.
+By averaging, some coset of the image of $E$ contains a fraction at least
+$2^{-h}$ of its elements in $\F$. Fix such a member $C\in\F$ of this coset.
+
+The set of $t$ for which $C+E(t)\in\F$ has at least $2^{b-h}$ elements,
+since the fibers of the linear map $E$ have equal sizes. Choose from this
+set a basis for its span, of size $b-m$. Since $2^{b-m}\ge 2^{b-h}$,
+we have $0\le m\le h$. Select $C$ and
+the $b-m$ translated questions indexed by the basis. The labels agreeing
+on these answers within a block lie in one coset of the orthogonal
+complement of the span. Each new block thus has size at most $2^m$.
+\par
+\medskip
+Apply Lemma~\ref{lemma} to these blocks with $s=m+2$. The resulting
+partition has rank at most $(m+2)h\le(h+2)h$. In particular each part
+has size at most $1+(h+2)h\le2^J$. We have used at most
+$1+(b-m)+(m+2)=b+3$ questions in all.
+
+Restart the lists at the full family $\F$ on this refined partition.
+Use Lemma~\ref{lemma} with $m$ replaced by $J$ and $s=J+1+a$. The new
+rank is at most
+\[
+ \frac{(J+1+a)h}{a}=h+\frac{(J+1)h}{a}.
+\]
+If two points still together are distinguishable by $\F$, add one
+witnessing question and refine again. The rank pays for each such
+addition. At termination all required pairs are separated. Adding the
+three counts and deleting any duplicates gives~\eqref{size}. Each
+choice depends only on the given family and partition.
+\end{proof}
+
+\newpage
+\heading{Sharpness and limits}\label{sharp}
+Take one block of size $N\ge2$ and $g$ additional disjoint pairs. Include
+all questions that are constant on each pair and arbitrary on the large
+block. For each pair add the singleton question selecting just its first
+member. The family has density
+\[
+  \frac{2^{N+g}+g}{2^{N+2g}}=2^{-g}(1+g2^{-N-g}) .
+\]
+Each pair has exactly one separating question. All $g$ of these mandatory
+questions vanish on the large block, where a further $b$ questions are
+necessary and sufficient by binary labeling. The minimum is exactly
+$b+g$, and $h=g-o(1)$ uniformly in $N$ as $g$ grows.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Large block} & \multicolumn{2}{c}{Pair 1} &
+ \multicolumn{2}{c}{Pair 2} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Question & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $y_1$ & $y_2$ & $z_1$ & $z_2$\\
+\midrule
+First label bit  & 0&0&1&1&0&0&0&0\\
+Second label bit & 0&1&0&1&0&0&0&0\\
+Singleton $\{y_1\}$ & 0&0&0&0&\textcolor{teal}{\textbf{1}}&0&0&0\\
+Singleton $\{z_1\}$ & 0&0&0&0&0&0&\textcolor{teal}{\textbf{1}}&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For example, with $N=4$ and $g=2$, the family has 66 members. The four
+rows shown form a shortest list. Reading down the columns shows why
+identical signatures in different blocks do no harm. Each of $x_1$, $y_2$
+and $z_2$ receives the all-zero string, and the report distinguishes the
+three blocks.
+
+\lead{The remaining error term.} The lower example leaves open whether $b+h+O(1)$ always suffices.
+A direct strengthening of the local gain estimate faces an obstruction.
+With two coordinates of marginal probability $2/5$ for answer one and
+only $00$ forbidden, the largest fresh gain is $24/25$. The best repeat
+gives $36/25$, less than a full bit of gain on the logarithmic scale.
+This example concerns the local rule alone. The proof gives no efficient
+selection guarantee for a succinctly represented family.
+
+\lead{Reproducibility.} The supplement checks 21,324 one-step product comparisons and 2,440
+complete refinement rounds. It also checks both rounds with the coset step
+for all partitions and nonempty question families on up to three points,
+and tests all 45,760 triples in the example. The general proof is written.
+
+\lead{Acknowledgment.} The author supplied the main mathematical ideas.
+AI assisted with proofs, literature review, writing and computational checks.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{CGJSY} R.~Crowston, G.~Gutin, M.~Jones, S.~Saurabh and A.~Yeo.
+\href{https://doi.org/10.1007/978-3-642-32589-2_27}{Parameterized study of the test cover problem}.
+\emph{MFCS 2012}, Lecture Notes in Comput. Sci. \textbf{7464} (2012), 283--295.
+\bibitem{K} G.~Katona.
+\href{https://real.mtak.hu/21125/}{On separating systems of a finite set}.
+\emph{J. Combin. Theory} \textbf{1} (1966), 174--194.
+\bibitem{L} Z.~L\'angi, M.~Nasz\'odi, J.~Pach, G.~Tardos and G.~T\'oth.
+\href{https://doi.org/10.1016/j.jcta.2016.06.002}{Separation with restricted families of sets}.
+\emph{J. Combin. Theory Ser. A} \textbf{144} (2016), 292--305.
+\href{https://arxiv.org/pdf/1508.05504v1#page=5}{arXiv:1508.05504v1}, pp.~5--7.
+\end{thebibliography}
+\endgroup
+\end{document}

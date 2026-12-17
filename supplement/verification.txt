@@ -1,0 +1,5 @@
+one-step product comparisons=21324 equalities=636 stronger one-bit claim refuted
+full product rounds=2440 with unresolved pairs=441
+all partitions and nonempty question families up to three points: 1308
+positive codimension=368, positive rank after two rounds=171
+66-question example: 45760 triples fail, displayed four suffice
